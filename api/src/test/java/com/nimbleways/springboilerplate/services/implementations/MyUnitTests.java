@@ -1,7 +1,10 @@
 package com.nimbleways.springboilerplate.services.implementations;
 
-import com.nimbleways.springboilerplate.entities.Product;
-import com.nimbleways.springboilerplate.repositories.ProductRepository;
+import com.nimbleways.springboilerplate.application.service.ProductService;
+import com.nimbleways.springboilerplate.domain.model.Product;
+import com.nimbleways.springboilerplate.domain.model.ProductType;
+import com.nimbleways.springboilerplate.domain.port.out.NotificationPort;
+import com.nimbleways.springboilerplate.domain.port.out.ProductRepositoryPort;
 import com.nimbleways.springboilerplate.utils.Annotations.UnitTest;
 
 import org.junit.jupiter.api.Test;
@@ -18,18 +21,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class MyUnitTests {
 
     @Mock
-    private NotificationService notificationService;
+    private NotificationPort notificationPort;
     @Mock
-    private ProductRepository productRepository;
-    @InjectMocks 
+    private ProductRepositoryPort productRepositoryPort;
+    @InjectMocks
     private ProductService productService;
 
     @Test
     public void test() {
         // GIVEN
-        Product product =new Product(null, 15, 0, "NORMAL", "RJ45 Cable", null, null, null);
+        Product product = new Product(null, 15, 0, ProductType.NORMAL, "RJ45 Cable", null, null, null);
 
-        Mockito.when(productRepository.save(product)).thenReturn(product);
+        Mockito.when(productRepositoryPort.save(product)).thenReturn(product);
 
         // WHEN
         productService.notifyDelay(product.getLeadTime(), product);
@@ -37,7 +40,7 @@ public class MyUnitTests {
         // THEN
         assertEquals(0, product.getAvailable());
         assertEquals(15, product.getLeadTime());
-        Mockito.verify(productRepository, Mockito.times(1)).save(product);
-        Mockito.verify(notificationService, Mockito.times(1)).sendDelayNotification(product.getLeadTime(), product.getName());
+        Mockito.verify(productRepositoryPort, Mockito.times(1)).save(product);
+        Mockito.verify(notificationPort, Mockito.times(1)).sendDelayNotification(product.getLeadTime(), product.getName());
     }
 }

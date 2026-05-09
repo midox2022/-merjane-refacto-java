@@ -1,19 +1,23 @@
-package com.nimbleways.springboilerplate.services.implementations;
+package com.nimbleways.springboilerplate.infrastructure.notification;
+
+import com.nimbleways.springboilerplate.domain.port.out.NotificationPort;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
-import org.springframework.stereotype.Service;
-
 // WARN: Should not be changed during the exercise
 @Service
-public class NotificationService {
+public class NotificationServiceAdapter implements NotificationPort {
 
+    @Override
     public void sendDelayNotification(int leadTime, String productName) {
     }
 
+    @Override
     public void sendOutOfStockNotification(String productName) {
     }
 
+    @Override
     public void sendExpirationNotification(String productName, LocalDate expiryDate) {
     }
 }

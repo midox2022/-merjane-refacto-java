@@ -1,4 +1,4 @@
-package com.nimbleways.springboilerplate.entities;
+package com.nimbleways.springboilerplate.infrastructure.persistence.entity;
 
 import lombok.*;
 
@@ -12,7 +12,8 @@ import javax.persistence.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "products")
-public class Product {
+public class ProductJpaEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
@@ -24,8 +25,9 @@ public class Product {
     @Column(name = "available")
     private Integer available;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "type")
-    private String type;
+    private com.nimbleways.springboilerplate.domain.model.ProductType type;
 
     @Column(name = "name")
     private String name;
